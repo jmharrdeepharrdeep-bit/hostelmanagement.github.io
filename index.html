@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HostelHub - Hostel Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <!-- AUTHENTICATION -->
+  <section id="auth" class="auth" hidden>
+    <div class="auth-card">
+      <div class="brand"><span class="logo">🏠</span> HostelHub</div>
+      <p class="muted">Your hostel, managed in one place.</p>
+      <div class="tabs" id="roleTabs">
+        <button type="button" data-role="student" class="active">Student</button>
+        <button type="button" data-role="admin">Admin</button>
+      </div>
+      <form id="authForm" novalidate>
+        <div class="signup-only"><label>Full name<input name="name" autocomplete="name"></label></div>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        <label>Password<input name="password" type="password" required minlength="6" autocomplete="current-password"></label>
+        <div class="signup-only">
+          <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+          <div class="row student-only">
+            <label>Course<input name="course" placeholder="B.Tech CSE"></label>
+            <label>Year<select name="year"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+          </div>
+          <label class="admin-only">Admin invite code<input name="adminCode" type="password"></label>
+        </div>
+        <button class="btn primary block" id="authSubmit">Log in</button>
+      </form>
+      <p class="switch"><a href="#" id="toggleMode">New here? Create an account</a><br><a href="#" id="forgot">Forgot password?</a></p>
+      <div id="demoHint" class="demo" hidden>
+        <b>Demo mode</b> (Firebase not configured yet)<br>
+        <button type="button" class="btn small" data-demo="student">Try as student</button>
+        <button type="button" class="btn small" data-demo="admin">Try as admin</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLICATION -->
+  <div id="app" class="app" hidden>
+    <aside id="sidebar" class="sidebar">
+      <div class="brand"><span class="logo">🏠</span> HostelHub</div>
+      <nav id="nav"></nav>
+      <button class="btn ghost block" id="logout">⎋ Log out</button>
+    </aside>
+    <div id="scrim" class="scrim"></div>
+    <main>
+      <header class="topbar">
+        <button class="icon-btn menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <h1 id="pageTitle"></h1>
+        <div class="spacer"></div>
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">🌓</button>
+        <a href="#profile" class="avatar" id="avatar" aria-label="Profile"></a>
+      </header>
+      <div id="view" class="view"></div>
+    </main>
+
+    <!-- FLOATING AI ASSISTANT -->
+    <button id="aiFab" class="ai-fab" aria-label="Open AI assistant">✨</button>
+    <section id="aiPanel" class="ai-panel" aria-label="AI assistant">
+      <header><span>✨ HostelBot</span><button class="icon-btn" id="aiClose" aria-label="Close">✕</button></header>
+      <div id="aiMessages" class="ai-messages" aria-live="polite"></div>
+      <div id="aiChips" class="ai-chips"></div>
+      <form id="aiForm"><input id="aiInput" placeholder="Ask me anything..." autocomplete="off"><button class="btn primary">➤</button></form>
+    </section>
+  </div>
+
+  <dialog id="modal"></dialog>
+  <div id="toasts" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
